@@ -315,6 +315,7 @@ small { color: var(--muted-color); font-size: 0.8rem; }
 .detail-text { white-space: pre-wrap; color: #334155; margin-top: 8px; }
 .answer-box { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; margin: 14px 0; white-space: pre-wrap; }
 .file-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.85rem; margin-left: 8px; }
+.file-download { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
 .grade-box { display: flex; align-items: center; gap: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 18px 22px; flex-wrap: wrap; }
 .grade-score { font-size: 2.2rem; font-weight: 800; color: var(--success-color); }
 .grade-score span { font-size: 1.1rem; color: var(--muted-color); }

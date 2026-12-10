@@ -70,6 +70,17 @@ PORT=5000
 * `JWT_SECRET` - any long random text, used to sign login tokens. Never share it.
 * `PORT` - the backend port (the React dev server expects 5000)
 
+## Deploying to Vercel
+
+The root `vercel.json` deploys `client` and `server` as separate services. The client is public at `/`; the server is reached through `/api/*` rewrites. Submission files use private Vercel Blob storage in production and remain available only to the submitting student and the assignment's teacher.
+
+1. Import this repository into Vercel.
+2. Set `MONGO_URI` and `JWT_SECRET` in the Vercel project's environment variables.
+3. Create a **private** Blob store and connect it to the Vercel project. The server uses Vercel's runtime authentication for Blob access; do not expose the Blob token to the client.
+4. Deploy the project. Local development continues to save files under `server/uploads`.
+
+MongoDB Atlas must allow connections from the deployed server. Files uploaded to `server/uploads` before deployment are local and are not migrated to Blob automatically.
+
 ## Demo Data
 
 Run this once (it **clears the database** and adds sample data):
@@ -165,6 +176,7 @@ EduClass/
 | POST | /api/assignments | teacher | Create assignment |
 | GET | /api/submissions | logged in | Student: mine. Teacher: all for my assignments |
 | POST | /api/submissions | student | Submit (text + optional file) |
+| GET | /api/submissions/:id/file | submission owner or assignment teacher | Download a submission file |
 | GET | /api/submissions/:assignmentId | teacher (owner) | Submissions of one assignment |
 | PUT | /api/submissions/:id/grade | teacher (owner) | Save marks + feedback |
 | GET | /api/dashboard | logged in | Dashboard numbers |

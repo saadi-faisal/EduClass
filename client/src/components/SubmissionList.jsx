@@ -3,7 +3,7 @@ import { FileText } from 'lucide-react';
 import Modal from './Modal.jsx';
 import Button from './Button.jsx';
 import StatusBadge from './StatusBadge.jsx';
-import { api } from '../services/api.js';
+import { api, downloadFile } from '../services/api.js';
 import { useApp } from '../services/AppContext.jsx';
 import { formatDate } from '../services/helpers.js';
 
@@ -69,7 +69,7 @@ export default function SubmissionList({ submissions, onGraded, showAssignment }
                 <td data-label="Submission" className="answer-cell">
                   {s.answer ? s.answer.slice(0, 70) + (s.answer.length > 70 ? '...' : '') : <span className="muted">No text</span>}
                   {s.fileUrl && (
-                    <a href={s.fileUrl} target="_blank" rel="noreferrer" className="file-link"><FileText size={14} /> File</a>
+                    <button type="button" onClick={() => downloadFile(s.fileUrl, s.fileName).catch((error) => showToast(error.message, 'error'))} className="file-link file-download"><FileText size={14} /> File</button>
                   )}
                 </td>
                 <td data-label="Marks">{s.status === 'graded' ? `${s.marks} / ${s.assignment.totalMarks}` : '-'}</td>
@@ -88,7 +88,7 @@ export default function SubmissionList({ submissions, onGraded, showAssignment }
           <div className="answer-box">
             <small className="muted">Submitted answer</small>
             <p>{selected.answer || 'No text answer.'}</p>
-            {selected.fileUrl && <a href={selected.fileUrl} target="_blank" rel="noreferrer" className="file-link"><FileText size={14} /> Open attached file</a>}
+            {selected.fileUrl && <button type="button" onClick={() => downloadFile(selected.fileUrl, selected.fileName).catch((error) => showToast(error.message, 'error'))} className="file-link file-download"><FileText size={14} /> Open attached file</button>}
           </div>
           <form onSubmit={saveGrade}>
             <div className="form-group">

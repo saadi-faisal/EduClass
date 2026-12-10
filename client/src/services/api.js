@@ -40,3 +40,36 @@ export async function api(path, options = {}) {
   }
   return data;
 }
+
+export async function downloadFile(path, filename) {
+  const token = localStorage.getItem('token');
+  const response = await fetch(path, {
+    headers: token ? { Authorization: 'Bearer ' + token } : {},
+  });
+
+  if (response.status === 401 && token) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = '/login';
+    throw new Error('Session expired. Please log in again.');
+  }
+
+  if (!response.ok) {
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (error) {
+      // response had no JSON body
+    }
+    throw new Error(data.message || 'The file could not be downloaded.');
+  }
+
+  const objectUrl = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = filename || 'submission-file';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}

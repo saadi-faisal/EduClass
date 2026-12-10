@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Award, User, BookOpen, FileText, Users, CheckCircle2, ClipboardList, FileCheck } from 'lucide-react';
-import { api } from '../services/api.js';
+import { api, downloadFile } from '../services/api.js';
 import { useApp } from '../services/AppContext.jsx';
 import { formatDate, percentage } from '../services/helpers.js';
 import Loader from '../components/Loader.jsx';
@@ -135,7 +135,7 @@ export default function AssignmentDetails() {
           <small className="muted">Submitted on {formatDate(mine.submittedAt)}</small>
           <div className="answer-box">
             <p>{mine.answer || 'No text answer.'}</p>
-            {mine.fileUrl && <a href={mine.fileUrl} target="_blank" rel="noreferrer" className="file-link"><FileText size={14} /> Open attached file</a>}
+            {mine.fileUrl && <button type="button" onClick={() => downloadFile(mine.fileUrl, mine.fileName).catch((error) => showToast(error.message, 'error'))} className="file-link file-download"><FileText size={14} /> Open attached file</button>}
           </div>
           {mine.status === 'graded' ? (
             <div className="grade-box">
